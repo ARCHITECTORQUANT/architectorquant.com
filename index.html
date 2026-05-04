@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArchitectorQuant — Algorithmic Crypto Asset Management</title>
+  <meta name="description" content="Systematic algorithmic strategy for crypto markets. Verifiable track record, professional risk discipline, transparent execution. Strategy proprietary, performance fully open." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #060810;
+      --bg2: #0b0f1a;
+      --bg3: #111827;
+      --accent: #00e5a0;
+      --accent2: #0066ff;
+      --accent3: #ff4d6d;
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --border: rgba(0,229,160,0.12);
+      --mono: 'Space Mono', monospace;
+      --sans: 'Syne', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.6;
+    }
+
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,229,160,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,160,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: rgba(6,8,16,0.85);
+      backdrop-filter: blur(12px);
+    }
+
+    .logo {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-cta {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 6px 12px;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-cta:hover { background: var(--accent); color: var(--bg); }
+
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 40px 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero-label::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(48px, 7.5vw, 88px);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      margin-bottom: 32px;
+    }
+    .hero h1 .line2 {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(226,232,240,0.3);
+    }
+    .hero h1 .accent { color: var(--accent); }
+
+    .hero-desc {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 620px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+
+    .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    .btn-primary {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: var(--accent);
+      padding: 14px 28px;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+      display: inline-block;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    .btn-secondary {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 14px 28px;
+      text-decoration: none;
+      transition: border-color 0.2s, transform 0.2s;
+      display: inline-block;
+      background: transparent;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .pillar {
+      background: var(--bg2);
+      padding: 40px 36px;
+    }
+
+    .pillar-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .pillar h3 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .pillar p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    section {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 100px 40px;
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 60px;
+      line-height: 1.1;
+    }
+
+    .section-intro {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 680px;
+      line-height: 1.7;
+      margin-top: -40px;
+      margin-bottom: 60px;
+    }
+
+    .track-frame {
+      border: 1px solid var(--border);
+      background: var(--bg2);
+      padding: 48px;
+    }
+
+    .track-status {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .track-status::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+
+    .track-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      margin-bottom: 32px;
+    }
+
+    .track-stat {
+      background: var(--bg);
+      padding: 28px 24px;
+    }
+
+    .track-stat-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .track-stat-val {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+    .track-stat-val.neutral { color: var(--text); }
+
+    .track-note {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.7;
+      padding: 20px;
+      border-left: 2px solid var(--accent);
+      background: rgba(0,229,160,0.03);
+    }
+
+    .arch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .arch-item {
+      background: var(--bg2);
+      padding: 28px 32px;
+      transition: background 0.2s;
+    }
+    .arch-item:hover { background: var(--bg3); }
+
+    .arch-item-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .arch-num {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 3px 7px;
+      letter-spacing: 0.05em;
+    }
+
+    .arch-name {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--text);
+      letter-spacing: 0.05em;
+    }
+
+    .arch-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .risk-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .risk-card {
+      border: 1px solid var(--border);
+      padding: 32px;
+      background: var(--bg2);
+    }
+
+    .risk-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      margin-bottom: 14px;
+    }
+
+    .risk-card h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .risk-card p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .compare-table {
+      border: 1px solid var(--border);
+      background: var(--bg2);
+      overflow: hidden;
+    }
+
+    .compare-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+    .compare-row:last-child { border-bottom: none; }
+    .compare-row.head { background: var(--bg3); }
+
+    .compare-cell {
+      padding: 14px 18px;
+      font-size: 12px;
+      font-family: var(--mono);
+      letter-spacing: 0.05em;
+    }
+    .compare-cell:first-child {
+      border-right: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .compare-cell.open { color: var(--accent); }
+    .compare-cell.closed { color: var(--accent3); }
+
+    .roadmap { position: relative; }
+    .roadmap::before {
+      content: '';
+      position: absolute;
+      left: 16px;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .roadmap-item {
+      display: flex;
+      gap: 32px;
+      padding: 0 0 40px 56px;
+      position: relative;
+    }
+    .roadmap-item::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 6px;
+      width: 13px;
+      height: 13px;
+      border: 1px solid var(--accent);
+      background: var(--bg);
+    }
+    .roadmap-item.done::before { background: var(--accent); }
+
+    .roadmap-phase {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      min-width: 130px;
+      padding-top: 2px;
+    }
+
+    .roadmap-content h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .roadmap-content p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .ticker {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg2);
+      overflow: hidden;
+      padding: 12px 0;
+    }
+    .ticker-inner {
+      display: flex;
+      gap: 60px;
+      animation: ticker 40s linear infinite;
+      white-space: nowrap;
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .ticker-item {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .ticker-item .val { color: var(--accent); }
+
+    .founder-card {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 32px;
+      border: 1px solid var(--border);
+      padding: 36px;
+      background: var(--bg2);
+      align-items: start;
+    }
+
+    .founder-avatar {
+      width: 120px;
+      height: 120px;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, var(--bg3) 0%, var(--bg2) 100%);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .founder-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      filter: grayscale(20%);
+    }
+
+    .founder-name { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+
+    .founder-role {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .founder-bio {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .waitlist-box {
+      border: 1px solid var(--accent);
+      background: linear-gradient(135deg, var(--bg2) 0%, rgba(0,229,160,0.04) 100%);
+      padding: 56px 48px;
+      text-align: center;
+    }
+    .waitlist-box h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .waitlist-box p {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 36px;
+      line-height: 1.6;
+    }
+
+    .waitlist-form {
+      display: flex;
+      gap: 12px;
+      max-width: 480px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .waitlist-form input {
+      flex: 1;
+      min-width: 240px;
+      padding: 14px 18px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .waitlist-form input:focus { border-color: var(--accent); }
+    .waitlist-form input::placeholder { color: var(--muted); }
+
+    .waitlist-note {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 20px;
+      letter-spacing: 0.05em;
+    }
+
+    .disclaimer-box {
+      border: 1px solid var(--accent3);
+      background: rgba(255,77,109,0.04);
+      padding: 28px 32px;
+      margin-top: 60px;
+    }
+    .disclaimer-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--accent3);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .disclaimer-box p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+    .disclaimer-box p:last-child { margin-bottom: 0; }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 48px 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 40px;
+    }
+    .footer-brand-logo {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      margin-bottom: 12px;
+    }
+    .footer-brand p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 320px;
+    }
+    .footer-col h5 {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li {
+      font-size: 13px;
+      color: var(--muted);
+      padding: 4px 0;
+    }
+    .footer-col a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--accent); }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .glow-dot {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(120px);
+      opacity: 0.12;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      position: relative;
+      z-index: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      letter-spacing: 0.08em;
+      margin: 4px 4px 4px 0;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      margin-bottom: 30px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up {
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards;
+    }
+    .fade-up:nth-child(1) { animation-delay: 0.1s; }
+    .fade-up:nth-child(2) { animation-delay: 0.2s; }
+    .fade-up:nth-child(3) { animation-delay: 0.3s; }
+    .fade-up:nth-child(4) { animation-delay: 0.4s; }
+
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 100px 20px 60px; }
+      section { padding: 60px 20px; }
+      .arch-grid, .pillars { grid-template-columns: 1fr; }
+      .track-grid { grid-template-columns: 1fr 1fr; }
+      .risk-grid { grid-template-columns: 1fr; }
+      .founder-card { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .waitlist-box, .track-frame { padding: 36px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<div class="glow-dot" style="width:600px;height:600px;background:#00e5a0;top:-200px;left:-200px;"></div>
+<div class="glow-dot" style="width:400px;height:400px;background:#0066ff;top:40%;right:-100px;"></div>
+
+<nav>
+  <div class="logo">ARCHITECTORQUANT</div>
+  <ul class="nav-links">
+    <li><a href="#approach">Approach</a></li>
+    <li><a href="#track">Track Record</a></li>
+    <li><a href="#risk">Risk Framework</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+  </ul>
+  <a href="#updates" class="nav-cta">Get Updates</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-label fade-up">Algorithmic Crypto Asset Management · Pre-Launch</div>
+  <h1 class="fade-up">
+    Open<br>
+    <span class="line2">Performance,</span><br>
+    <span class="accent">Closed Alpha.</span>
+  </h1>
+  <p class="hero-desc fade-up">
+    ArchitectorQuant is a systematic algorithmic strategy for crypto markets,
+    built on professional research methodology. Every trade is verifiable.
+    The methodology is engineered for survival across market regimes.
+    The strategy itself stays proprietary — that's the edge.
+  </p>
+  <div class="hero-cta fade-up">
+    <a href="#updates" class="btn-primary">Get Launch Updates</a>
+    <a href="#approach" class="btn-secondary">See the Approach</a>
+  </div>
+</div>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">METHODOLOGY <span class="val">WALK-FORWARD</span></span>
+    <span class="ticker-item">CALIBRATION <span class="val">ISOTONIC</span></span>
+    <span class="ticker-item">SIGNAL FILTER <span class="val">BENJAMINI-HOCHBERG</span></span>
+    <span class="ticker-item">SIZING <span class="val">FRACTIONAL KELLY</span></span>
+    <span class="ticker-item">REGIME MODEL <span class="val">MULTI-TF HMM</span></span>
+    <span class="ticker-item">EXECUTION <span class="val">SLIPPAGE-AWARE</span></span>
+    <span class="ticker-item">METHODOLOGY <span class="val">WALK-FORWARD</span></span>
+    <span class="ticker-item">CALIBRATION <span class="val">ISOTONIC</span></span>
+    <span class="ticker-item">SIGNAL FILTER <span class="val">BENJAMINI-HOCHBERG</span></span>
+    <span class="ticker-item">SIZING <span class="val">FRACTIONAL KELLY</span></span>
+    <span class="ticker-item">REGIME MODEL <span class="val">MULTI-TF HMM</span></span>
+    <span class="ticker-item">EXECUTION <span class="val">SLIPPAGE-AWARE</span></span>
+  </div>
+</div>
+
+<section style="padding-top: 80px;">
+  <div class="pillars">
+    <div class="pillar">
+      <div class="pillar-tag">Pillar I</div>
+      <h3>Open Performance</h3>
+      <p>Every trade is recorded with timestamps, fills, slippage, and PnL. Live verification is available via exchange API and on-chain proofs once trading goes public. No edited screenshots, no curated metrics, no missing months.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-tag">Pillar II</div>
+      <h3>Closed Alpha</h3>
+      <p>The strategy logic, signal weights, and feature engineering remain proprietary. Disclosing them destroys the edge. What is shared publicly: methodology class, risk framework, and verifiable results.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="transparency">
+  <div class="section-label">Why This Asymmetry</div>
+  <h2 class="section-title">What's Open,<br>What's Closed</h2>
+  <p class="section-intro">
+    In professional asset management this division is standard. Renaissance discloses
+    audited returns; the Medallion strategy is locked. ArchitectorQuant applies the same
+    logic at smaller scale: investors see results, the model stays guarded.
+  </p>
+
+  <div class="compare-table">
+    <div class="compare-row head">
+      <div class="compare-cell">FULLY OPEN</div>
+      <div class="compare-cell">REMAINS PROPRIETARY</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell open">→ Trade-by-trade ledger</div>
+      <div class="compare-cell closed">× Specific signal definitions</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell open">→ Realized PnL, fees, slippage</div>
+      <div class="compare-cell closed">× Feature weights and thresholds</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell open">→ Drawdown curve, monthly returns</div>
+      <div class="compare-cell closed">× Ensemble model structure</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell open">→ Risk framework (this page)</div>
+      <div class="compare-cell closed">× Regime classification logic</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell open">→ Methodology class</div>
+      <div class="compare-cell closed">× Strategy parameters</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="track">
+  <div class="section-label">Verifiable Performance</div>
+  <h2 class="section-title">Track<br>Record</h2>
+  <p class="section-intro">
+    The system is in pre-launch validation. Live track record begins with funded
+    prop-firm accounts in 2026 and continues through public deployment. Stats below
+    populate once live trading starts. Backtests will be clearly labelled as
+    backtests, separate from live results.
+  </p>
+
+  <div class="track-frame">
+    <div class="track-status">
+      System Status — Pre-Launch Validation
+    </div>
+
+    <div class="track-grid">
+      <div class="track-stat">
+        <div class="track-stat-label">Live Since</div>
+        <div class="track-stat-val neutral">—</div>
+      </div>
+      <div class="track-stat">
+        <div class="track-stat-label">Realized Sharpe</div>
+        <div class="track-stat-val neutral">—</div>
+      </div>
+      <div class="track-stat">
+        <div class="track-stat-label">Max Drawdown</div>
+        <div class="track-stat-val neutral">—</div>
+      </div>
+      <div class="track-stat">
+        <div class="track-stat-label">Total Trades</div>
+        <div class="track-stat-val neutral">—</div>
+      </div>
+    </div>
+
+    <div class="track-note">
+      Past performance does not guarantee future results. All performance data, once
+      published, will link to verifiable sources — exchange API endpoints or on-chain
+      transaction proofs.
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="approach">
+  <div class="section-label">The Approach</div>
+  <h2 class="section-title">Methodology,<br>Not Predictions</h2>
+  <p class="section-intro">
+    Most retail crypto strategies fail not because of bad ideas but because of bad
+    methodology — lookahead bias, multiple-testing inflation, uncalibrated confidence,
+    naive sizing. ArchitectorQuant is built on the methodology class used by professional
+    quant funds.
+  </p>
+
+  <div class="arch-grid">
+    <div class="arch-item">
+      <div class="arch-item-header">
+        <span class="arch-num">M.01</span>
+        <span class="arch-name">Regime Detection</span>
+      </div>
+      <p class="arch-desc">Three parallel Hidden Markov Models at 5m / 15m / 1h timeframes deliver consensus posterior probabilities. The system trades only when regime composition aligns with the strategy's edge profile.</p>
+    </div>
+    <div class="arch-item">
+      <div class="arch-item-header">
+        <span class="arch-num">M.02</span>
+        <span class="arch-name">Signal Discovery</span>
+      </div>
+      <p class="arch-desc">Hundreds of candidate features run through walk-forward validation with Benjamini-Hochberg FDR control plus correlation pruning. Output: a small set of orthogonal signals that survive multiple-testing scrutiny.</p>
+    </div>
+    <div class="arch-item">
+      <div class="arch-item-header">
+        <span class="arch-num">M.03</span>
+        <span class="arch-name">Probability Calibration</span>
+      </div>
+      <p class="arch-desc">Ensemble outputs pass through isotonic calibration before any sizing decision. A predicted 60% win rate must mean an actual 60% win rate, not 45%. Without this, fractional Kelly is meaningless.</p>
+    </div>
+    <div class="arch-item">
+      <div class="arch-item-header">
+        <span class="arch-num">M.04</span>
+        <span class="arch-name">Honest Validation</span>
+      </div>
+      <p class="arch-desc">Sealed test sets. No re-tuning on holdout. Backtest Sharpe must survive realistic slippage and replication within ±15% — otherwise the strategy doesn't ship. The graveyard of discarded ideas is part of the discipline.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="risk">
+  <div class="section-label">Capital Preservation</div>
+  <h2 class="section-title">Six-Layer<br>Risk Framework</h2>
+  <p class="section-intro">
+    Returns matter, but survival matters more. Every position passes through six
+    independent risk layers before sizing is finalized. A single layer failing the
+    position kills it — no overrides.
+  </p>
+
+  <div class="risk-grid">
+    <div class="risk-card">
+      <div class="risk-num">LAYER 01</div>
+      <h3>Empirical Kelly</h3>
+      <p>Position size derived from historical win-rate and average R-multiple of the strategy in the current regime — not a theoretical optimum.</p>
+    </div>
+    <div class="risk-card">
+      <div class="risk-num">LAYER 02</div>
+      <h3>Fractional Cap</h3>
+      <p>Maximum exposure capped at 25% of full Kelly. Reduces volatility and protects against estimation error in win-rate inputs.</p>
+    </div>
+    <div class="risk-card">
+      <div class="risk-num">LAYER 03</div>
+      <h3>Regime Confidence</h3>
+      <p>Position size scales with HMM regime certainty. Mixed regimes — where multiple states have similar probability — get systematically smaller positions.</p>
+    </div>
+    <div class="risk-card">
+      <div class="risk-num">LAYER 04</div>
+      <h3>Correlation Penalty</h3>
+      <p>Cross-strategy correlation reduces total exposure when multiple strategies want similar trades. Prevents hidden concentration risk.</p>
+    </div>
+    <div class="risk-card">
+      <div class="risk-num">LAYER 05</div>
+      <h3>Drawdown Scaling</h3>
+      <p>As realized drawdown approaches risk budget, position size shrinks automatically. The system de-leverages itself.</p>
+    </div>
+    <div class="risk-card">
+      <div class="risk-num">LAYER 06</div>
+      <h3>Hard Caps & Kill-Switch</h3>
+      <p>Absolute exposure caps per asset and per portfolio. Automated kill-switch on drawdown breach, regime drift, or calibration failure.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="roadmap">
+  <div class="section-label">Path to Public Capital</div>
+  <h2 class="section-title">Roadmap</h2>
+
+  <div class="roadmap">
+    <div class="roadmap-item done">
+      <div class="roadmap-phase">Q2 2026</div>
+      <div class="roadmap-content">
+        <h4>Architecture & Contracts</h4>
+        <p>Layer 0 system foundations: protocol interfaces, immutable invariants, MarketState schema, trade-record logging, research-journal framework.</p>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-phase">Q3–Q4 2026</div>
+      <div class="roadmap-content">
+        <h4>Data Pipeline & Regime Models</h4>
+        <p>Canonical Parquet store, multi-TF HMM validated, Volume Profile zones integrated. Feature matrix expanded across all timeframes with versioned migrations.</p>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-phase">Q1-Q2 2027</div>
+      <div class="roadmap-content">
+        <h4>Signal Factory & Ensemble</h4>
+        <p>Mass signal generation with FDR + correlation filtering. Logistic Regression + XGBoost ensemble with isotonic calibration. Sealed walk-forward validation on 2025 holdout data.</p>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-phase">Q3–Q4 2027</div>
+      <div class="roadmap-content">
+        <h4>Live Validation — Personal Capital</h4>
+        <p>Paper trading on Binance testnet, then live trading with own capital at minimum size. Establishing structural backtest-live parity. Building first verifiable track record.</p>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-phase">Q1 2028</div>
+      <div class="roadmap-content">
+        <h4>Prop-Firm Funded Capital</h4>
+        <p>Velotrade / HyroTrader evaluation. Funded accounts as capital scaling without external investor risk. Public track record continues to accrue.</p>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-phase">Q2 2028</div>
+      <div class="roadmap-content">
+        <h4>Public Vehicle Launch</h4>
+        <p>Public access to the strategy through a regulated channel — exchange copy-trading program, on-chain vault, or registered investment vehicle, depending on jurisdictional review. Fully verifiable performance, transparent fee structure.</p>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-phase">2028+</div>
+      <div class="roadmap-content">
+        <h4>Multi-Strategy Portfolio</h4>
+        <p>Adding mean-reversion → momentum → funding-arbitrage → volatility-harvesting strategies through the same eight-layer pipeline. Each strategy validated independently before joining the portfolio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="infrastructure">
+  <div class="section-label">Cloud Infrastructure</div>
+  <h2 class="section-title">Built on<br>Hyperscaler-Grade Cloud</h2>
+  <p class="section-intro">
+    Quantitative research is compute-heavy and reproducibility-critical. ArchitectorQuant
+    runs research workloads on AWS as primary cloud, with Google Cloud as secondary
+    research environment.
+  </p>
+
+  <div class="tag-row">
+    <span class="tag">AWS EC2</span>
+    <span class="tag">AWS S3</span>
+    <span class="tag">AWS Bedrock</span>
+    <span class="tag">AWS SageMaker</span>
+    <span class="tag">AWS Lambda</span>
+    <span class="tag">RDS PostgreSQL</span>
+    <span class="tag">Google BigQuery</span>
+    <span class="tag">Google Vertex AI</span>
+    <span class="tag">Google Cloud Run</span>
+    <span class="tag">Python 3.11</span>
+    <span class="tag">XGBoost</span>
+    <span class="tag">hmmlearn</span>
+    <span class="tag">scikit-learn</span>
+    <span class="tag">Apache Parquet</span>
+    <span class="tag">Docker</span>
+    <span class="tag">Terraform</span>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="founder">
+  <div class="section-label">Operator</div>
+  <h2 class="section-title">Built by<br>One Operator</h2>
+
+  <div class="founder-card">
+    <div class="founder-avatar">
+      <img src="data:image/png;base64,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" alt="Bondariev Oleksii" />
+    </div>
+    <div>
+      <div class="founder-name">[Bondariev Oleksii]</div>
+      <div class="founder-role">Founder · Quantitative Research · Engineering</div>
+      <p class="founder-bio">
+        Quantitative researcher and software engineer building ArchitectorQuant since 2026.
+        Eight-layer architecture, multi-timeframe HMM regime detection, calibrated
+        probabilistic ensembles, six-layer risk framework — all engineered as a
+        single coherent system. ArchitectorQuant is intentionally a one-operator
+        operation: small surface area, single point of accountability, no committee
+        dilution of risk discipline. Every line of trading logic, every parameter,
+        every risk threshold sits with one person.
+      </p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="updates">
+  <div class="waitlist-box">
+    <h2>Get Launch Updates</h2>
+    <p>
+      ArchitectorQuant goes live in stages through 2026–2027. Sign up to receive
+      milestone updates — backtest results, prop-firm evaluation outcomes,
+      and the public-launch announcement when verifiable track record begins.
+    </p>
+    <form class="waitlist-form" onsubmit="event.preventDefault(); alert('Thanks — you\u0027ll receive launch updates as milestones hit.');">
+      <input type="email" placeholder="you@yourdomain.com" required />
+      <button type="submit" class="btn-primary">Subscribe</button>
+    </form>
+    <div class="waitlist-note">No spam. Milestone-only updates. Unsubscribe anytime.</div>
+  </div>
+
+  <div class="disclaimer-box">
+    <div class="disclaimer-tag">Important Disclaimer</div>
+    <p>
+      ArchitectorQuant is an algorithmic strategy in pre-launch validation. The information
+      on this page does not constitute an offer to sell securities, an offer to manage
+      assets, or financial advice. Nothing here is a guarantee or projection of future
+      returns. Past performance, when published, will not guarantee future results.
+    </p>
+    <p>
+      Cryptocurrency trading involves substantial risk of loss and is not suitable for
+      every investor. Any future public capital arrangement will be operated only in
+      compliance with applicable regulations of the relevant jurisdiction and will be
+      offered through a regulated channel.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-brand-logo">ARCHITECTORQUANT</div>
+      <p>Algorithmic crypto asset management. Open performance, closed alpha. Professional methodology, transparent execution.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Approach</h5>
+      <ul>
+        <li><a href="#approach">Methodology</a></li>
+        <li><a href="#risk">Risk Framework</a></li>
+        <li><a href="#track">Track Record</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#founder">About</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="mailto:oleksii@architectorquant.com">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Legal</h5>
+      <ul>
+        <li><a href="#">Disclaimer</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-meta">© 2026 ArchitectorQuant · All rights reserved</div>
+    <div class="footer-meta">oleksii@architectorquant.com</div>
+  </div>
+</footer>
+
+</body>
+</html>
